@@ -1,0 +1,18 @@
+# Logs and generated reports
+*.log
+*.tmp
+logs/
+reports/
+
+# Local environment overrides (keep secrets/host-specific configs untracked)
+config/monitor.conf
+.env
+.env.*
+
+# Keys and credentials
+*.pem
+*.key
+
+# OS artifacts
+.DS_Store
+Thumbs.db

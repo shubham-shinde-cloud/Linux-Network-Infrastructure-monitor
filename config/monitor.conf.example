@@ -1,0 +1,34 @@
+# ==============================================================================
+# Configuration for Linux-Network-Infrastructure-Monitor (CentOS Stream 9)
+# Copy to config/monitor.conf and customize for your host.
+# ==============================================================================
+
+# Resource thresholds (percentage)
+CPU_WARN_THRESHOLD=75
+CPU_CRIT_THRESHOLD=90
+MEM_WARN_THRESHOLD=80
+MEM_CRIT_THRESHOLD=92
+DISK_WARN_THRESHOLD=85
+DISK_CRIT_THRESHOLD=95
+
+# Network interfaces to verify (space-separated, or "auto" to detect all non-lo)
+NETWORK_INTERFACES="auto"
+
+# Connectivity targets
+PING_TARGETS="127.0.0.1 8.8.8.8"
+PING_COUNT=2
+PING_TIMEOUT=2
+
+# DNS resolution checks (space-separated domains)
+DNS_TEST_DOMAINS="google.com cloudflare.com"
+
+# TCP port connectivity checks in host:port format
+PORT_CHECK_TARGETS="127.0.0.1:22"
+
+# Required systemd services (CentOS Stream 9 defaults)
+SERVICES_TO_CHECK="sshd NetworkManager firewalld chronyd crond"
+
+# Output & logging directories
+REPORT_DIR="./reports"
+LOG_FILE="./logs/net-infra-monitor.log"
+HTML_REPORT_NAME="server-health-report.html"
