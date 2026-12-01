@@ -1,0 +1,43 @@
+name: CI - Bash Lint & Automated Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  shellcheck:
+    name: ShellCheck Static Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run ShellCheck on all scripts
+        uses: ludeeus/action-shellcheck@master
+        with:
+          scandir: './scripts'
+
+  test-suite:
+    name: Run Bash Test Suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax check and run tests
+        run: |
+          chmod +x scripts/*.sh tests/*.sh
+          bash -n scripts/net-infra-monitor.sh
+          bash -n scripts/install.sh
+          bash tests/test-monitor.sh
+
+  secret-scan:
+    name: Secret & Key Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan for hardcoded credentials or keys
+        run: |
+          if grep -rnE "(AKIA[0-9A-Z]{16}|BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY)" --exclude-dir=.git .; then
+            echo "ERROR: Potential credential or private key detected!"
+            exit 1
+          fi
+          echo "Secret scan clean."
