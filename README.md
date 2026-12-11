@@ -2,7 +2,7 @@
 
 [![Bash](https://img.shields.io/badge/Shell-Bash%205%2B-4EAA25?logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
 [![Target OS](https://img.shields.io/badge/Target%20OS-CentOS%20Stream%209-932279?logo=centos&logoColor=white)](https://www.centos.org/centos-stream/)
-[![CI](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
+[![CI](https://github.com/shubham-shinde-cloud/Linux-Network-Infrastructure-monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/shubham-shinde-cloud/Linux-Network-Infrastructure-monitor/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A lightweight, practical, and secure Bash monitoring script for **CentOS Stream 9** servers. Built for **Network Engineer (L1)**, **Linux System Administrator**, and **Cloud Support** workflows to inspect system health, network interfaces, connectivity, ports, services, and `firewalld` posture in a single command—and output an automated HTML health report.
@@ -72,8 +72,8 @@ See [docs/CENTOS9-COMMANDS.md](docs/CENTOS9-COMMANDS.md) for the full L1 trouble
 ### 1. Setup
 
 ```bash
-git clone https://github.com/shubham-shinde-cloud/Linux-Network-Infrastructure-Monitor.git
-cd Linux-Network-Infrastructure-Monitor
+git clone https://github.com/shubham-shinde-cloud/Linux-Network-Infrastructure-monitor.git
+cd Linux-Network-Infrastructure-monitor
 bash scripts/install.sh
 ```
 
